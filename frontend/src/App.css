@@ -1476,3 +1476,135 @@
 }
 
 
+/* ==============================
+   AUTHENTICATION PAGES
+================================ */
+
+.auth-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at top left, #29245a, transparent 45%),
+    linear-gradient(135deg, #0b0d1a, #15172b, #0b0d1a);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  background: rgba(22, 25, 48, 0.96);
+  border: 1px solid #303552;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.auth-card h1 {
+  color: #a78bfa;
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 22px;
+  letter-spacing: 1px;
+}
+
+.auth-card h2 {
+  color: #ffffff;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.auth-card > p {
+  color: #aeb4cc;
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card label {
+  color: #e2e5f2;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 20px;
+  background: #111322;
+  border: 1px solid #383e5c;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #8b78ff;
+}
+
+.auth-card input::placeholder {
+  color: #777e99;
+}
+
+.auth-card form button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 9px;
+  background: #7060e8;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-card form button:hover {
+  background: #5949d1;
+}
+
+.auth-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  color: #ff8585;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.auth-switch {
+  color: #aeb4cc;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.auth-switch a {
+  color: #a78bfa;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+}

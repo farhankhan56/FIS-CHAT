@@ -3,7 +3,7 @@ import remarkGfm from "remark-gfm";
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { Mic, MicOff } from "lucide-react";
-
+import { API_URL } from "../config";
 
 import {
     Menu,
@@ -31,7 +31,7 @@ import Topbar from "../components/Topbar";
 
 
 const sendMessageToBackend = async (userMessage, history, chatId) => {
-    const response = await fetch("http://localhost:5000/api/chat", {
+    const response = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -76,7 +76,7 @@ function Chat() {
     const fetchChats = async () => {
         try {
 
-            const response = await fetch("http://localhost:5000/api/chats", {
+            const response = await fetch(`${API_URL}/api/chats`, {
                 credentials: "include",
             });
 
@@ -97,7 +97,7 @@ function Chat() {
     const handleSelectChat = async (selectedChatId) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/chats/${selectedChatId}`,
+                `${API_URL}/api/chats/${selectedChatId}`,
                 {
                     credentials: "include",
                 }
@@ -142,7 +142,7 @@ function Chat() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/chats/${selectedChatId}`,
+                `${API_URL}/api/chats/${selectedChatId}`,
                 {
                     method: "DELETE",
                     credentials: "include",
@@ -244,7 +244,7 @@ function Chat() {
 
     const handleNewChat = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/chats", {
+            const response = await fetch(`${API_URL}/api/chats`, {
                 method: "POST",
                 credentials: "include",
                 headers: {
@@ -293,7 +293,7 @@ function Chat() {
             try {
                 // Create a new chat
                 const response = await fetch(
-                    "http://localhost:5000/api/chats",
+                    `${API_URL}api/chats`,
                     {
                         method: "POST",
                         credentials: "include",
@@ -515,7 +515,7 @@ function Chat() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/chat/${chatId}/regenerate`,
+                `${API_URL}/api/chat/${chatId}/regenerate`,
                 {
                     method: "POST",
                     credentials: "include",
@@ -569,7 +569,7 @@ function Chat() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/chat/${chatId}/edit`,
+                `${API_URL}/api/chat/${chatId}/edit`,
                 {
                     method: "POST",
                     credentials: "include",
