@@ -11,12 +11,17 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const cookieParser = require("cookie-parser");
 
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://fis-chat.vercel.app"
+    ],
     credentials: true
   })
 );
+
 app.use(express.json());
 app.use(cookieParser());
 
