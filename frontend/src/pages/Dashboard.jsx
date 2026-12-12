@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
+  Menu,
   MessageSquare,
   FileText,
   FileSearch,
@@ -19,6 +20,7 @@ import ToolCard from "../components/ToolCard";
 function Dashboard() {
   const [prompt, setPrompt] = useState("");
   const navigate = useNavigate();
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const tools = [
     {
@@ -73,9 +75,26 @@ function Dashboard() {
 
   return (
     <div className="app-container">
-      <Sidebar />
+      {isMobileOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setIsMobileOpen(false)}
+        />
+      )}
+
+      <Sidebar
+        isMobileOpen={isMobileOpen}
+        onClose={() => setIsMobileOpen(false)}
+      />
 
       <main className="main-content dashboard-main">
+        <button
+          className="mobile-menu-btn"
+          onClick={() => setIsMobileOpen(true)}
+          aria-label="Open sidebar"
+        >
+          <Menu size={23} />
+        </button>
         <Topbar />
 
         <div className="dashboard-content">
@@ -122,7 +141,7 @@ function Dashboard() {
               >
                 Start Chat <ArrowRight size={17} />
               </button>
-              
+
             </div>
           </section>
 

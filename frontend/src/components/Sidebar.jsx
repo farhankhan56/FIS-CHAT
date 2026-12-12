@@ -1,5 +1,5 @@
-
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 import {
   LayoutDashboard,
@@ -14,6 +14,8 @@ import {
   PanelLeftClose,
   History,
   Trash2,
+  LogOut,
+  X
 } from "lucide-react";
 
 function Sidebar({
@@ -21,7 +23,27 @@ function Sidebar({
   onDeleteChat,
   onSelectChat,
   activeChatId,
+  isMobileOpen,
+  onClose,
+
 }) {
+  const navigate = useNavigate();
+  const { user, setUser } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await fetch("http://localhost:5000/api/auth/logout", {
+        method: "POST",
+        credentials: "include"
+      });
+    } catch (error) {
+      console.error("Logout Error:", error);
+    } finally {
+      setUser(null);
+      navigate("/login");
+    }
+  };
+
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboard, path: "/" },
     { name: "AI Chat", icon: MessageSquare, path: "/chat" },
@@ -32,8 +54,15 @@ function Sidebar({
   ];
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isMobileOpen ? "mobile-open" : ""}`}>
       <div className="brand">
+        <button
+          className="mobile-close-btn"
+          onClick={onClose}
+          aria-label="Close sidebar"
+        >
+          <X size={22} />
+        </button>
         <div className="brand-icon">
           <Sparkles size={22} />
         </div>
@@ -75,27 +104,6 @@ function Sidebar({
         </div>
 
         <div className="chat-history-list">
-
-          {/* {chats.length > 0 ? (
-            chats.map((chat) => (
-              <button
-                key={chat._id}
-                className={`chat-history-item ${
-                  activeChatId === chat._id ? "active" : ""
-                }`}
-                onClick={() => onSelectChat?.(chat._id)}
-                title={chat.title}
-              >
-                <MessageSquare size={16} />
-                <span>{chat.title || "New Chat"}</span>
-              </button>
-            ))
-          ) : (
-            <p className="chat-history-empty">
-              Your conversations will appear here.
-            </p>
-          )} */}
-
 
           {chats.length > 0 ? (
             chats.map((chat) => (
@@ -146,10 +154,16 @@ function Sidebar({
           <div className="avatar">F</div>
 
           <div className="profile-info">
-            <strong>Farhan</strong>
-            <span>Free Plan</span>
+            <strong>{user?.name || "User"}</strong>
+            <span>{user?.email || "Free Plan"}</span>
           </div>
         </div>
+
+        <button className="menu-item" onClick={handleLogout}>
+          <LogOut size={19} />
+          <span>Logout</span>
+        </button>
+
       </div>
     </aside>
   );
