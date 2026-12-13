@@ -293,7 +293,7 @@ function Chat() {
             try {
                 // Create a new chat
                 const response = await fetch(
-                    `${API_URL}api/chats`,
+                    `${API_URL}/api/chats`,
                     {
                         method: "POST",
                         credentials: "include",
